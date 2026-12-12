@@ -2,206 +2,379 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kabini Global | About</title>
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>NexaCore | Order Management System</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
 :root{
---green:#0f5f2f;
---dark:#081c12;
---gold:#d4af37;
---bg:#f4f7f2;
---glass:rgba(255,255,255,0.12);
---radius:18px;
---shadow:0 20px 50px rgba(0,0,0,0.08);
+--cyan:#00e5ff;
+--green:#00ffb2;
+--purple:#8b5dff;
+--red:#ff3b3b;
+--bg:#020617;
+--glass:rgba(255,255,255,.06);
+--muted:#94a3b8;
 }
 
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif;}
-body{background:var(--bg);color:#222;overflow-x:hidden;}
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins,sans-serif;
+}
+
+body{
+background:
+radial-gradient(circle at top right,rgba(0,224,255,.12),transparent 40%),
+radial-gradient(circle at left,rgba(139,93,255,.15),transparent 35%),
+linear-gradient(to bottom,#020617,#081225,#020617);
+color:white;
+}
+
+/* LOCK SCROLL */
+body.lock{
+overflow:hidden;
+}
 
 /* NAV */
 nav{
-position:fixed;top:0;width:100%;
-display:flex;justify-content:space-between;align-items:center;
-padding:18px 40px;
-background:rgba(15,95,47,.85);
-backdrop-filter:blur(20px);
-z-index:1000;
+position:fixed;
+top:0;
+width:100%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 6%;
+background:rgba(2,6,23,.92);
+backdrop-filter:blur(22px);
+border-bottom:1px solid rgba(255,255,255,.08);
+z-index:9999;
 }
 
-.logo{display:flex;align-items:center;color:#fff;font-weight:700;gap:10px;}
-.logo img{height:42px;}
-
-nav ul{display:flex;gap:25px;list-style:none;}
-nav a{color:#fff;text-decoration:none;font-weight:500;transition:.3s;}
-nav a:hover{color:var(--gold);}
-
-.menu-toggle{display:none;flex-direction:column;cursor:pointer;}
-.menu-toggle div{width:25px;height:3px;background:#fff;margin:4px;border-radius:4px;}
-
-.overlay{position:fixed;width:100%;height:100%;background:rgba(0,0,0,.6);top:0;left:0;opacity:0;visibility:hidden;transition:.4s;}
-.overlay.active{opacity:1;visibility:visible;}
-
-@media(max-width:900px){
-nav ul{
-position:fixed;top:0;right:-100%;height:100vh;width:300px;
-flex-direction:column;padding:100px 25px;
-background:rgba(255,255,255,.1);
-backdrop-filter:blur(30px);
-transition:.4s;
-}
-nav ul.active{right:0;}
-.menu-toggle{display:flex;}
+.logo{
+font-weight:900;
+font-size:22px;
+display:flex;
+align-items:center;
+gap:10px;
 }
 
-/* HERO */
-.hero{
-min-height:90vh;
-display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;
-padding:120px 20px;
-background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.7)),url('https://raw.githubusercontent.com/winnerelile55-ui/KABINI-GLOBAL-FARMS/refs/heads/main/images/photorealistic-view-african-people-harvesting-vegetables-grains-1.jpg') center/cover;
+/* RIGHT LINK */
+.nav-right a{
+color:var(--cyan);
+font-weight:800;
+text-decoration:none;
+}
+
+/* HAMBURGER INSIDE NAV */
+.hamburger{
+display:none;
+flex-direction:column;
+gap:5px;
+cursor:pointer;
+z-index:10001;
+}
+
+.hamburger span{
+width:28px;
+height:3px;
+border-radius:10px;
+background:linear-gradient(90deg,var(--cyan),var(--green));
+}
+
+/* MOBILE MENU */
+.mobile-menu{
+position:fixed;
+top:0;
+right:-100%;
+width:300px;
+height:100vh;
+background:#0f172a;
+padding:90px 20px;
+transition:.4s ease;
+z-index:10000;
+box-shadow:-20px 0 60px rgba(0,0,0,.5);
+}
+
+.mobile-menu a{
+display:block;
+padding:14px;
+margin-bottom:10px;
+border-radius:12px;
+background:rgba(255,255,255,.05);
 color:white;
+font-weight:700;
+text-decoration:none;
 }
-.hero h1{font-size:3.5rem;font-weight:700;}
-.hero p{max-width:650px;margin-top:20px;font-size:1.1rem;}
 
-/* SECTION */
-.section{max-width:1200px;margin:100px auto;padding:0 20px;}
+.mobile-menu.active{
+right:0;
+}
 
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:30px;}
-
-.card{
-background:white;padding:25px;border-radius:var(--radius);
-box-shadow:var(--shadow);
+/* OVERLAY */
+.overlay{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.6);
+opacity:0;
+pointer-events:none;
 transition:.3s;
+z-index:9998;
 }
-.card:hover{transform:translateY(-6px);}
+
+.overlay.active{
+opacity:1;
+pointer-events:auto;
+}
+
+/* CONTAINER */
+.container{
+padding:120px 6% 80px;
+}
+
+h1{
+font-size:44px;
+margin-bottom:10px;
+}
+
+.subtitle{
+color:var(--muted);
+margin-bottom:25px;
+}
+
+/* GRID */
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+gap:20px;
+}
+
+/* CARD */
+.card{
+background:var(--glass);
+border:1px solid rgba(255,255,255,.08);
+border-radius:18px;
+padding:20px;
+}
+
+.id{
+color:var(--cyan);
+font-weight:900;
+}
+
+.total{
+color:var(--green);
+font-weight:900;
+font-size:22px;
+margin-top:10px;
+}
+
+.status{
+display:inline-block;
+padding:6px 12px;
+border-radius:20px;
+background:rgba(0,224,255,.15);
+color:var(--cyan);
+font-size:12px;
+margin-top:10px;
+}
+
+/* BUTTONS */
+button{
+width:100%;
+margin-top:12px;
+padding:12px;
+border:none;
+border-radius:12px;
+font-weight:900;
+cursor:pointer;
+}
+
+.whatsapp{
+background:linear-gradient(90deg,#25D366,#128C7E);
+}
+
+.delete{
+background:linear-gradient(90deg,var(--red),#ff6b6b);
+}
 
 /* STATS */
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:25px;text-align:center;}
-.stat{background:var(--glass);backdrop-filter:blur(20px);padding:25px;border-radius:var(--radius);}
-.stat h2{color:var(--green);}
-
-/* TEAM */
-.team img{width:100%;height:220px;object-fit:cover;border-radius:12px;}
-
-/* CTA */
-.cta{
-text-align:center;
-padding:80px 20px;
-background:linear-gradient(135deg,var(--green),var(--dark));
-color:white;
+.stats{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:15px;
+margin-bottom:25px;
 }
-.btn{margin-top:20px;padding:14px 40px;border:none;border-radius:40px;background:var(--gold);cursor:pointer;}
 
-/* FOOTER */
-footer{background:#111;color:white;padding:60px;text-align:center;}
+.stat{
+background:rgba(255,255,255,.04);
+padding:18px;
+border-radius:14px;
+}
 
+.stat h2{
+color:var(--cyan);
+}
+
+/* EMPTY */
+.empty{
+text-align:center;
+padding:60px;
+color:var(--muted);
+}
+
+/* RESPONSIVE */
+@media(max-width:700px){
+h1{font-size:32px;}
+
+.hamburger{
+display:flex;
+}
+}
 </style>
 </head>
 
 <body>
 
+<!-- OVERLAY -->
 <div class="overlay" id="overlay"></div>
 
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+<a href="index.html">Home</a>
+<a href="#">Dashboard</a>
+<a href="product.html">Products</a>
+<a href="#">Orders</a>
+<a href="#">Support</a>
+</div>
+
+<!-- NAV -->
 <nav>
-<div class="logo">
-<img src="https://raw.githubusercontent.com/winnerelile55-ui/KABINI-GLOBAL-FARMS/refs/heads/main/IMG-20260323-WA0001.jpg">
-<span>KABINI LTD</span>
+
+<div class="logo">📦 NexaCore Orders</div>
+
+<!-- HAMBURGER (INSIDE NAV) -->
+<div class="hamburger" id="hamburger">
+<span></span>
+<span></span>
+<span></span>
 </div>
 
-<ul id="navLinks">
-<li><a href="index.html">Home</a></li>
-<li><a href="product.html">Products</a></li>
-<li><a href="cart.html">Cart</a></li>
-<li><a href="checkout.html">Checkout</a></li>
-<li><a href="order.html">Orders</a></li>
-<li><a href="receipt.html">Receipt</a></li>
-<li><a href="invoice.html">Invoice</a></li>
-<li><a href="about.html">About</a></li>
-</ul>
-
-<div class="menu-toggle" id="menuToggle">
-<div></div><div></div><div></div>
+<div class="nav-right">
+<a href="index.html">Home</a>
 </div>
+
 </nav>
 
-<section class="hero">
-<h1>About Kabini Global</h1>
-<p>We are building Africa’s leading digital agriculture ecosystem—seamlessly connecting trusted farmers to buyers and global markets, ensuring premium quality, reliable supply, and effortless trade at every step.</p>
-</section>
+<!-- PAGE -->
+<div class="container">
 
-<section class="section grid">
-<div class="card">
-<h2>🌱 Our Mission</h2>
-<p>To deliver premium-quality agricultural products by connecting trusted farmers to global markets through innovation, reliability, and uncompromising standards—ensuring value, consistency, and satisfaction for every customer..</p>
+<h1>Order Management Center</h1>
+<p class="subtitle">Track, manage, and resend customer orders instantly</p>
+
+<div class="stats">
+<div class="stat">
+<h2 id="totalOrders">0</h2>
+<p>Total Orders</p>
 </div>
 
-<div class="card">
-<h2>🌍 Our Vision</h2>
-<p>To become Africa’s most trusted and leading agricultural brand, setting the standard for quality, innovation, and seamless global trade.</p>
-</div>
-</section>
-
-<section class="section stats">
-<div class="stat"><h2 id="farmers">0</h2><p>Farmers</p></div>
-<div class="stat"><h2 id="products">0</h2><p>Products</p></div>
-<div class="stat"><h2 id="orders">0</h2><p>Orders</p></div>
-</section>
-
-<section class="section">
-<h2 style="text-align:center;margin-bottom:40px;">Our Team</h2>
-<div class="grid team">
-<div class="card">
-<img src="https://raw.githubusercontent.com/winnerelile55-ui/KABINI-GLOBAL-FARMS/refs/heads/main/freepik_create-a-single-portrait-_2757148342.png">
-<h3>Founder</h3>
-<p>Visionary leader behind Kabini.</p>
+<div class="stat">
+<h2 id="totalRevenue">₦0</h2>
+<p>Total Revenue</p>
 </div>
 
-<div class="card">
-<img src="https://raw.githubusercontent.com/winnerelile55-ui/KABINI-GLOBAL-FARMS/refs/heads/main/freepik_create-a-single-portrait-_2757157689.png">
-<h3>Operations</h3>
-<p>Ensuring smooth logistics globally.</p>
-</div>
-
-<div class="card">
-<img src="https://raw.githubusercontent.com/winnerelile55-ui/KABINI-GLOBAL-FARMS/refs/heads/main/freepik_generate-beautiful-nigeri_2757138044.png">
-<h3>Marketing</h3>
-<p>Driving global reach and branding.</p>
+<div class="stat">
+<h2>Active</h2>
+<p>System Status</p>
 </div>
 </div>
-</section>
 
-<section class="cta">
-<h2>Join the Future of Agriculture</h2>
-<p>Start buying or selling globally today.</p>
-<button class="btn" onclick="location.href='product.html'">Explore Products</button>
-</section>
+<div class="grid" id="orders"></div>
 
-<footer>
-<p>© 2026 KABINI LTD </p>
-<p>info@kabini.com | +2348107808968</p>
-</footer>
+</div>
 
 <script>
 
-const toggle=document.getElementById('menuToggle');
-const nav=document.getElementById('navLinks');
-const overlay=document.getElementById('overlay');
+/* MENU SYSTEM */
+const hamburger = document.getElementById("hamburger");
+const menu = document.getElementById("mobileMenu");
+const overlay = document.getElementById("overlay");
 
-toggle.onclick=()=>{nav.classList.toggle('active');overlay.classList.toggle('active');}
-overlay.onclick=()=>{nav.classList.remove('active');overlay.classList.remove('active');}
+function openMenu(){
+menu.classList.add("active");
+overlay.classList.add("active");
+document.body.classList.add("lock");
+}
 
-// STATS
-document.getElementById("farmers").innerText=540;
-document.getElementById("products").innerText=120;
-document.getElementById("orders").innerText=2800;
+function closeMenu(){
+menu.classList.remove("active");
+overlay.classList.remove("active");
+document.body.classList.remove("lock");
+}
+
+hamburger.addEventListener("click", ()=>{
+menu.classList.contains("active") ? closeMenu() : openMenu();
+});
+
+overlay.addEventListener("click", closeMenu);
+
+document.querySelectorAll(".mobile-menu a").forEach(a=>{
+a.addEventListener("click", closeMenu);
+});
+
+/* ORDERS */
+let orders = JSON.parse(localStorage.getItem("nexa_orders")) || [];
+
+function renderOrders(){
+
+let box = document.getElementById("orders");
+box.innerHTML = "";
+
+if(orders.length === 0){
+box.innerHTML = "<div class='empty'>No orders available</div>";
+return;
+}
+
+let revenue = 0;
+
+orders.forEach((order,i)=>{
+revenue += order.total;
+
+box.innerHTML += `
+<div class="card">
+
+<div class="id">Order ID: ${order.id}</div>
+<p>${order.date}</p>
+
+<div class="status">${order.status}</div>
+
+<div class="total">₦${order.total.toLocaleString()}</div>
+
+<button class="whatsapp">Send WhatsApp</button>
+<button class="delete" onclick="deleteOrder(${i})">Delete</button>
+
+</div>
+`;
+});
+
+document.getElementById("totalOrders").innerText = orders.length;
+document.getElementById("totalRevenue").innerText = "₦" + revenue.toLocaleString();
+}
+
+renderOrders();
+
+function deleteOrder(i){
+orders.splice(i,1);
+localStorage.setItem("nexa_orders",JSON.stringify(orders));
+renderOrders();
+}
 
 </script>
 
 </body>
-<script src="app.js"></script>
 </html>
